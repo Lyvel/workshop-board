@@ -1,0 +1,35 @@
+{
+    "name": "workshop-board",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22.16.0"
+    },
+    "scripts": {
+        "dev": "remix vite:dev",
+        "build": "remix vite:build",
+        "start": "remix-serve build/server/index.js",
+        "routes": "remix routes",
+        "typecheck": "tsc --noEmit",
+        "test": "npm run build && node --test tests/routes.mjs"
+    },
+    "dependencies": {
+        "@remix-run/node": "2.16.8",
+        "@remix-run/react": "2.16.8",
+        "@remix-run/serve": "2.16.8",
+        "isbot": "4.4.0",
+        "react": "18.3.1",
+        "react-dom": "18.3.1"
+    },
+    "devDependencies": {
+        "@remix-run/dev": "2.16.8",
+        "@types/node": "24.0.4",
+        "@types/react": "18.3.23",
+        "@types/react-dom": "18.3.7",
+        "remix-flat-routes": "0.8.5",
+        "typescript": "5.8.3",
+        "vite": "6.3.5",
+        "vite-tsconfig-paths": "4.3.2"
+    }
+}

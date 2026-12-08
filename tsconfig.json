@@ -1,0 +1,17 @@
+{
+    "include": ["app", "vite.config.ts"],
+    "compilerOptions": {
+        "target": "ES2022",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "lib": ["DOM", "DOM.Iterable", "ES2022"],
+        "types": ["node", "vite/client", "@remix-run/node"],
+        "jsx": "react-jsx",
+        "strict": true,
+        "skipLibCheck": true,
+        "esModuleInterop": true,
+        "noEmit": true,
+        "baseUrl": ".",
+        "paths": { "~/*": ["./app/*"] }
+    }
+}
