@@ -13,8 +13,6 @@ npm run dev
 
 Open the local URL printed by Vite. The first request creates a SQLite database in `data/workshop.sqlite` with two fictional bays and three job cards. Changes survive a server restart. Sign in with the demo passcode **2468**. The dashboard shows job counts by status, a quick-add button for each bay and a combined job list. Use the bay navigation to focus on one queue.
 
-The passcode is shared across the workshop. Set WORKSHOP_PASSCODE to choose a private passcode and hide the demo hint. Set SESSION_SECRET to a long random value to keep sessions valid across server restarts. Set WORKSHOP_HTTPS=true when serving over HTTPS. Sessions expire after 12 hours. This sample is designed for a local demo.
-
 ## Follow one job through the routes
 
 1. Open **Diagnostics** and choose **Trace cold-start fault**. Its URL is `/bays/diagnostics/jobs/cold-start`. The bay layout loads the breadcrumb and renders its child with `<Outlet />`. The child loader receives both `params.bayId` and `params.jobId`.
@@ -27,21 +25,21 @@ The passcode is shared across the workshop. Set WORKSHOP_PASSCODE to choose a pr
 
 Paths in the middle column are relative to `app/routes/`.
 
-| Example URL | Route file | Responsibility |
-| --- | --- | --- |
-| `/` | `index.tsx` | Sign in, or redirect an existing session to the dashboard |
-| All workshop pages | `_root+/_layout.tsx` | Pathless shared shell |
-| `/bays` | `_root+/bays+/index.tsx` | Dashboard with job counts, bay shortcuts and combined queue |
-| `/bays/diagnostics` and child pages | `_root+/bays+/$bayId+/_layout.tsx` | Resolve the bay and render the child outlet |
-| `/bays/diagnostics?status=Queued` | `_root+/bays+/$bayId+/index.tsx` | Render the queue for the current bay |
-| `/bays/diagnostics/jobs/new` | `_root+/bays+/$bayId+/jobs+/new.tsx` | Create a job |
-| `/bays/diagnostics/jobs/cold-start` | `_root+/bays+/$bayId+/jobs+/$jobId+/index.tsx` | Resolve a job using both URL parameters |
-| `/resource/bays/diagnostics/jobs/cold-start/status` | `resource+/bays+/$bayId+/jobs+/$jobId.status.ts` | Handle a status change and return JSON |
+| Example URL                                         | Route file                                       | Responsibility                                              |
+| --------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------- |
+| `/`                                                 | `index.tsx`                                      | Sign in, or redirect an existing session to the dashboard   |
+| All workshop pages                                  | `_root+/_layout.tsx`                             | Pathless shared shell                                       |
+| `/bays`                                             | `_root+/bays+/index.tsx`                         | Dashboard with job counts, bay shortcuts and combined queue |
+| `/bays/diagnostics` and child pages                 | `_root+/bays+/$bayId+/_layout.tsx`               | Resolve the bay and render the child outlet                 |
+| `/bays/diagnostics?status=Queued`                   | `_root+/bays+/$bayId+/index.tsx`                 | Render the queue for the current bay                        |
+| `/bays/diagnostics/jobs/new`                        | `_root+/bays+/$bayId+/jobs+/new.tsx`             | Create a job                                                |
+| `/bays/diagnostics/jobs/cold-start`                 | `_root+/bays+/$bayId+/jobs+/$jobId+/index.tsx`   | Resolve a job using both URL parameters                     |
+| `/resource/bays/diagnostics/jobs/cold-start/status` | `resource+/bays+/$bayId+/jobs+/$jobId.status.ts` | Handle a status change and return JSON                      |
 
 In `vite.config.ts`, Remix hands route discovery to Kiliman’s plugin. The trailing `+` groups related route modules in folders. The leading underscore in `_root+` gives the shell a place in the layout hierarchy without adding a URL segment. A `$` names a dynamic parameter. The dot in `$jobId.status.ts` contributes the final `/status` segment. Run `npm run routes` to see the actual parent-child relationships.
 
 ## Check the example
 
-- `npm run typecheck` checks the route components, loaders and actions.
-- `npm test` builds the app and exercises the production Remix request handler against an in-memory database. It checks navigation URLs, input validation, redirects, filtering and cross-bay access.
-- `npm run build` followed by `npm start` runs the production app locally.
+-   `npm run typecheck` checks the route components, loaders and actions.
+-   `npm test` builds the app and exercises the production Remix request handler against an in-memory database. It checks navigation URLs, input validation, redirects, filtering and cross-bay access.
+-   `npm run build` followed by `npm start` runs the production app locally.
